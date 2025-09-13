@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docoprint - Student Print Ordering Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-print"></i>
+                <span>Docoprint</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#upload" class="nav-link">Upload</a>
+                <a href="#orders" class="nav-link">My Orders</a>
+                <a href="#pickup" class="nav-link">Pickup Points</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="user-name">Student</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <h1>Print Your Documents with Ease</h1>
+                <p>Upload assignments, projects, notes, CAD maps, posters, and banners. Get them printed and ready for pickup at campus locations.</p>
+                <button class="cta-button" onclick="scrollToUpload()">
+                    <i class="fas fa-upload"></i>
+                    Start Printing
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="print-preview">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Your Document</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload">
+            <div class="container">
+                <h2>Upload Your Documents</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag & Drop Files Here</h3>
+                        <p>or <span class="upload-link">browse files</span></p>
+                        <div class="file-types">
+                            <span class="file-type">PDF</span>
+                            <span class="file-type">DOC</span>
+                            <span class="file-type">DOCX</span>
+                            <span class="file-type">PPT</span>
+                            <span class="file-type">PPTX</span>
+                            <span class="file-type">JPG</span>
+                            <span class="file-type">PNG</span>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" style="display: none;">
+                </div>
+                
+                <!-- Uploaded Files List -->
+                <div class="uploaded-files" id="uploadedFiles">
+                    <!-- Files will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Print Customization Section -->
+        <section class="customization-section">
+            <div class="container">
+                <h2>Customize Your Print</h2>
+                <div class="customization-grid">
+                    <!-- Paper Size -->
+                    <div class="customization-card">
+                        <h3><i class="fas fa-expand-arrows-alt"></i> Paper Size</h3>
+                        <div class="option-grid">
+                            <label class="option-item">
+                                <input type="radio" name="paperSize" value="A4" checked>
+                                <span class="option-label">A4</span>
+                                <span class="option-price">+$0.00</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="paperSize" value="A3">
+                                <span class="option-label">A3</span>
+                                <span class="option-price">+$0.50</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="paperSize" value="A2">
+                                <span class="option-label">A2</span>
+                                <span class="option-price">+$1.00</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="paperSize" value="A1">
+                                <span class="option-label">A1</span>
+                                <span class="option-price">+$2.00</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="paperSize" value="A0">
+                                <span class="option-label">A0</span>
+                                <span class="option-price">+$3.00</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Print Type -->
+                    <div class="customization-card">
+                        <h3><i class="fas fa-palette"></i> Print Type</h3>
+                        <div class="option-grid">
+                            <label class="option-item">
+                                <input type="radio" name="printType" value="bw" checked>
+                                <span class="option-label">Black & White</span>
+                                <span class="option-price">+$0.00</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="printType" value="color">
+                                <span class="option-label">Color</span>
+                                <span class="option-price">+$0.25</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Duplex -->
+                    <div class="customization-card">
+                        <h3><i class="fas fa-copy"></i> Duplex</h3>
+                        <div class="option-grid">
+                            <label class="option-item">
+                                <input type="radio" name="duplex" value="single" checked>
+                                <span class="option-label">Single Sided</span>
+                                <span class="option-price">+$0.00</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="duplex" value="double">
+                                <span class="option-label">Double Sided</span>
+                                <span class="option-price">+$0.10</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Binding -->
+                    <div class="customization-card">
+                        <h3><i class="fas fa-book"></i> Binding</h3>
+                        <div class="option-grid">
+                            <label class="option-item">
+                                <input type="radio" name="binding" value="none" checked>
+                                <span class="option-label">No Binding</span>
+                                <span class="option-price">+$0.00</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="binding" value="stapled">
+                                <span class="option-label">Stapled</span>
+                                <span class="option-price">+$0.50</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="binding" value="spiral">
+                                <span class="option-label">Spiral Bound</span>
+                                <span class="option-price">+$2.00</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="customization-card">
+                        <h3><i class="fas fa-plus"></i> Additional Options</h3>
+                        <div class="option-grid">
+                            <label class="option-item checkbox-item">
+                                <input type="checkbox" name="stickFiles" value="stickFiles">
+                                <span class="option-label">Stick Files</span>
+                                <span class="option-price">+$1.00</span>
+                            </label>
+                            <label class="option-item checkbox-item">
+                                <input type="checkbox" name="laminating" value="laminating">
+                                <span class="option-label">Laminating</span>
+                                <span class="option-price">+$0.50</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Summary -->
+        <section class="order-summary-section">
+            <div class="container">
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-content">
+                        <div class="summary-item">
+                            <span>Base Price (per page)</span>
+                            <span id="basePrice">$0.10</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Paper Size</span>
+                            <span id="paperSizePrice">+$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Print Type</span>
+                            <span id="printTypePrice">+$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Duplex</span>
+                            <span id="duplexPrice">+$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Binding</span>
+                            <span id="bindingPrice">+$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Additional Options</span>
+                            <span id="additionalPrice">+$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Quantity</span>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" onclick="changeQuantity(-1)">-</button>
+                                <span id="quantity">1</span>
+                                <button class="qty-btn" onclick="changeQuantity(1)">+</button>
+                            </div>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Price</span>
+                            <span id="totalPrice">$0.10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pickup Points Section -->
+        <section class="pickup-section" id="pickup">
+            <div class="container">
+                <h2>Select Pickup Point</h2>
+                <div class="pickup-grid">
+                    <div class="pickup-card">
+                        <div class="pickup-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3>Main Library</h3>
+                        <p>Central Campus</p>
+                        <div class="pickup-info">
+                            <span><i class="fas fa-clock"></i> 8:00 AM - 10:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Building A, Floor 2</span>
+                        </div>
+                        <button class="select-pickup" onclick="selectPickup('main-library')">Select</button>
+                    </div>
+                    <div class="pickup-card">
+                        <div class="pickup-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Engineering Building</h3>
+                        <p>North Campus</p>
+                        <div class="pickup-info">
+                            <span><i class="fas fa-clock"></i> 9:00 AM - 8:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Building B, Floor 1</span>
+                        </div>
+                        <button class="select-pickup" onclick="selectPickup('engineering')">Select</button>
+                    </div>
+                    <div class="pickup-card">
+                        <div class="pickup-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Student Center</h3>
+                        <p>South Campus</p>
+                        <div class="pickup-info">
+                            <span><i class="fas fa-clock"></i> 7:00 AM - 11:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Building C, Ground Floor</span>
+                        </div>
+                        <button class="select-pickup" onclick="selectPickup('student-center')">Select</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section class="checkout-section">
+            <div class="container">
+                <div class="checkout-card">
+                    <h2>Ready to Print?</h2>
+                    <div class="checkout-info">
+                        <div class="selected-pickup" id="selectedPickup">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>No pickup point selected</span>
+                        </div>
+                        <div class="estimated-time">
+                            <i class="fas fa-clock"></i>
+                            <span>Estimated ready time: 2-4 hours</span>
+                        </div>
+                    </div>
+                    <div class="checkout-actions">
+                        <button class="action-button save-button" onclick="saveForLater()">
+                            <i class="fas fa-bookmark"></i>
+                            Save for Later
+                        </button>
+                        <button class="action-button confirm-button" onclick="confirmOrder()">
+                            <i class="fas fa-check-circle"></i>
+                            Confirm Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Confirmation Modal -->
+        <div class="modal" id="orderModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Confirm Your Order</h3>
+                    <button class="close-modal" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="order-details">
+                        <h4>Order Summary</h4>
+                        <div class="order-items" id="orderItems">
+                            <!-- Order items will be populated here -->
+                        </div>
+                        <div class="order-total">
+                            <strong>Total: <span id="modalTotalPrice">$0.00</span></strong>
+                        </div>
+                    </div>
+                    <div class="pickup-details">
+                        <h4>Pickup Information</h4>
+                        <p id="modalPickupLocation">No pickup point selected</p>
+                        <p id="modalEstimatedTime">Estimated ready time: 2-4 hours</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="action-button cancel-button" onclick="closeModal()">Cancel</button>
+                    <button class="action-button confirm-button" onclick="placeOrder()">
+                        <i class="fas fa-shopping-cart"></i>
+                        Place Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Docoprint</h3>
+                    <p>Your trusted printing partner for academic success.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#upload">Upload</a></li>
+                        <li><a href="#orders">My Orders</a></li>
+                        <li><a href="#pickup">Pickup Points</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Docoprint. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
